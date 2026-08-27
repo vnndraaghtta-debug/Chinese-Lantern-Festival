@@ -1,0 +1,2716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Lantern Festival — A Journey Through Chinese History</title>
+
+    <meta
+        name="description"
+        content="Explore the history, traditions, symbols, food, and cultural meaning of China's Lantern Festival."
+    >
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <style>
+
+        /* =========================================================
+           ROOT
+        ========================================================= */
+
+        :root {
+            --red: #8f1728;
+            --deep-red: #4d0b16;
+            --gold: #d9a441;
+            --light-gold: #f3d58a;
+            --cream: #f8f1df;
+            --dark: #09090c;
+            --dark-2: #111117;
+            --text: #eee9dc;
+            --muted: #aaa69b;
+            --border: rgba(217,164,65,.25);
+            --glass: rgba(255,255,255,.045);
+            --shadow: 0 20px 60px rgba(0,0,0,.35);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background:
+                radial-gradient(circle at 50% 0%, rgba(143,23,40,.18), transparent 35%),
+                var(--dark);
+            color: var(--text);
+            font-family: "Inter", sans-serif;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        body.modal-open {
+            overflow: hidden;
+        }
+
+        img {
+            width: 100%;
+            display: block;
+            object-fit: cover;
+        }
+
+        button,
+        a {
+            font: inherit;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+        }
+
+        section {
+            position: relative;
+            padding: 110px 7%;
+        }
+
+        .container {
+            width: min(1180px, 100%);
+            margin: auto;
+        }
+
+
+        /* =========================================================
+           NAVBAR
+        ========================================================= */
+
+        .navbar {
+            position: fixed;
+            inset: 0 0 auto 0;
+            z-index: 1000;
+            height: 78px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 5%;
+            background: rgba(9,9,12,.72);
+            backdrop-filter: blur(18px);
+            border-bottom: 1px solid rgba(255,255,255,.06);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: "Cinzel", serif;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .logo-lantern {
+            font-size: 26px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #c8c4ba;
+            font-size: 13px;
+            transition: .3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--light-gold);
+        }
+
+        .menu-btn {
+            display: none;
+            background: transparent;
+            color: white;
+            font-size: 25px;
+        }
+
+
+        /* =========================================================
+           HERO
+        ========================================================= */
+
+        .hero {
+            min-height: 100vh;
+            padding-top: 150px;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            background:
+                linear-gradient(
+                    180deg,
+                    rgba(5,5,9,.15),
+                    rgba(5,5,9,.85)
+                ),
+                radial-gradient(
+                    circle at 50% 45%,
+                    rgba(217,164,65,.12),
+                    transparent 30%
+                );
+        }
+
+        .moon {
+            position: absolute;
+            width: 360px;
+            height: 360px;
+            border-radius: 50%;
+            background:
+                radial-gradient(
+                    circle at 35% 35%,
+                    #fff9dc,
+                    #f2d994 48%,
+                    rgba(217,164,65,.2) 70%,
+                    transparent 71%
+                );
+            filter: blur(.3px);
+            top: 12%;
+            right: 8%;
+            opacity: .8;
+            box-shadow: 0 0 100px rgba(243,213,138,.18);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            max-width: 800px;
+        }
+
+        .eyebrow {
+            color: var(--light-gold);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-family: "Cinzel", serif;
+            font-size: clamp(50px, 8vw, 100px);
+            line-height: 1;
+            max-width: 850px;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 span {
+            color: var(--light-gold);
+        }
+
+        .hero-description {
+            max-width: 680px;
+            color: #c2beb4;
+            font-size: 18px;
+            margin-bottom: 35px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 13px 22px;
+            border-radius: 100px;
+            transition: .3s;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .btn-primary {
+            background: var(--gold);
+            color: #160f05;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(217,164,65,.25);
+        }
+
+        .btn-outline {
+            border: 1px solid var(--border);
+            color: var(--cream);
+            background: rgba(255,255,255,.03);
+        }
+
+        .btn-outline:hover {
+            background: rgba(217,164,65,.08);
+        }
+
+
+        /* =========================================================
+           FLOATING LANTERNS
+        ========================================================= */
+
+        .floating-lanterns {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+
+        .floating-lantern {
+            position: absolute;
+            width: 45px;
+            height: 58px;
+            border-radius: 48% 48% 42% 42%;
+            background:
+                radial-gradient(circle at 50% 35%, #ffd978, #b82032 30%, #6f0e1e 75%);
+            box-shadow:
+                0 0 25px rgba(217,164,65,.4),
+                0 0 70px rgba(143,23,40,.25);
+            animation: float 8s ease-in-out infinite;
+            opacity: .55;
+        }
+
+        .floating-lantern::before {
+            content: "";
+            position: absolute;
+            width: 60%;
+            height: 3px;
+            background: var(--gold);
+            left: 20%;
+            top: -6px;
+        }
+
+        .floating-lantern::after {
+            content: "";
+            position: absolute;
+            width: 4px;
+            height: 20px;
+            background: var(--gold);
+            left: 50%;
+            top: 100%;
+        }
+
+        .lantern-1 { left: 8%; top: 28%; animation-delay: 0s; }
+        .lantern-2 { left: 22%; top: 68%; animation-delay: 2s; transform: scale(.7); }
+        .lantern-3 { right: 22%; top: 60%; animation-delay: 4s; transform: scale(.8); }
+        .lantern-4 { right: 6%; top: 35%; animation-delay: 1s; transform: scale(.65); }
+
+        @keyframes float {
+            0%,100% {
+                transform: translateY(0) rotate(-3deg);
+            }
+
+            50% {
+                transform: translateY(-28px) rotate(3deg);
+            }
+        }
+
+
+        /* =========================================================
+           SECTION HEADER
+        ========================================================= */
+
+        .section-header {
+            margin-bottom: 55px;
+            max-width: 720px;
+        }
+
+        .section-number {
+            color: var(--gold);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-family: "Cinzel", serif;
+            font-size: clamp(35px, 5vw, 58px);
+            line-height: 1.15;
+            margin-bottom: 18px;
+        }
+
+        .section-description {
+            color: var(--muted);
+            font-size: 16px;
+        }
+
+
+        /* =========================================================
+           QUICK FACTS
+        ========================================================= */
+
+        .quick-facts {
+            background: var(--dark-2);
+        }
+
+        .fact-grid {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 18px;
+        }
+
+        .fact-card {
+            padding: 30px;
+            border: 1px solid var(--border);
+            background: var(--glass);
+            border-radius: 18px;
+            transition: .35s;
+        }
+
+        .fact-card:hover {
+            transform: translateY(-7px);
+            border-color: rgba(217,164,65,.5);
+        }
+
+        .fact-card strong {
+            display: block;
+            font-family: "Cinzel", serif;
+            font-size: 34px;
+            color: var(--light-gold);
+            margin-bottom: 6px;
+        }
+
+        .fact-card span {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+
+        /* =========================================================
+           HISTORY
+        ========================================================= */
+
+        .history {
+            background:
+                radial-gradient(
+                    circle at 80% 50%,
+                    rgba(143,23,40,.12),
+                    transparent 30%
+                );
+        }
+
+        .timeline {
+            position: relative;
+            margin-top: 60px;
+        }
+
+        .timeline::before {
+            content: "";
+            position: absolute;
+            left: 22px;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: linear-gradient(
+                var(--gold),
+                rgba(217,164,65,.08)
+            );
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 75px;
+            margin-bottom: 50px;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 13px;
+            top: 8px;
+            width: 19px;
+            height: 19px;
+            border-radius: 50%;
+            background: var(--dark);
+            border: 2px solid var(--gold);
+            box-shadow: 0 0 18px rgba(217,164,65,.25);
+        }
+
+        .timeline-year {
+            color: var(--gold);
+            font-size: 13px;
+            letter-spacing: 2px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .timeline-card {
+            background: var(--glass);
+            border: 1px solid var(--border);
+            padding: 30px;
+            border-radius: 18px;
+            cursor: pointer;
+            transition: .35s;
+        }
+
+        .timeline-card:hover {
+            transform: translateX(8px);
+            background: rgba(255,255,255,.065);
+        }
+
+        .timeline-card h3 {
+            font-family: "Cinzel", serif;
+            margin-bottom: 10px;
+            font-size: 25px;
+        }
+
+        .timeline-card p {
+            color: var(--muted);
+        }
+
+        .read-more {
+            display: inline-block;
+            margin-top: 15px;
+            color: var(--light-gold);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+
+        /* =========================================================
+           TRADITIONS
+        ========================================================= */
+
+        .traditions {
+            background: var(--dark-2);
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 20px;
+        }
+
+        .culture-card {
+            position: relative;
+            min-height: 290px;
+            padding: 30px;
+            border-radius: 20px;
+            overflow: hidden;
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(143,23,40,.35),
+                    rgba(255,255,255,.025)
+                );
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: .4s;
+        }
+
+        .culture-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow);
+        }
+
+        .culture-icon {
+            font-size: 42px;
+            margin-bottom: 30px;
+        }
+
+        .culture-card h3 {
+            font-family: "Cinzel", serif;
+            margin-bottom: 12px;
+            font-size: 22px;
+        }
+
+        .culture-card p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .click-hint {
+            position: absolute;
+            bottom: 25px;
+            color: var(--light-gold);
+            font-size: 12px;
+        }
+
+
+        /* =========================================================
+           FOOD
+        ========================================================= */
+
+        .food-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .food-card {
+            overflow: hidden;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            background: var(--glass);
+        }
+
+        .food-image {
+            height: 320px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 100px;
+            background:
+                radial-gradient(
+                    circle,
+                    rgba(217,164,65,.18),
+                    rgba(143,23,40,.18),
+                    transparent
+                );
+        }
+
+        .food-content {
+            padding: 30px;
+        }
+
+        .food-content h3 {
+            font-family: "Cinzel", serif;
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .food-content p {
+            color: var(--muted);
+        }
+
+
+        /* =========================================================
+           BEFORE / NOW
+        ========================================================= */
+
+        .comparison {
+            background: var(--dark-2);
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .comparison-card {
+            padding: 40px;
+            border-radius: 22px;
+            border: 1px solid var(--border);
+        }
+
+        .comparison-card.old {
+            background: linear-gradient(
+                135deg,
+                rgba(120,70,20,.13),
+                rgba(255,255,255,.02)
+            );
+        }
+
+        .comparison-card.new {
+            background: linear-gradient(
+                135deg,
+                rgba(143,23,40,.18),
+                rgba(255,255,255,.02)
+            );
+        }
+
+        .comparison-card h3 {
+            font-family: "Cinzel", serif;
+            font-size: 28px;
+            margin-bottom: 25px;
+        }
+
+        .comparison-card ul {
+            list-style: none;
+        }
+
+        .comparison-card li {
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255,255,255,.06);
+            color: var(--muted);
+        }
+
+
+        /* =========================================================
+           GALLERY
+        ========================================================= */
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 15px;
+        }
+
+        .gallery-item {
+            position: relative;
+            height: 280px;
+            overflow: hidden;
+            border-radius: 15px;
+            cursor: pointer;
+            border: 1px solid var(--border);
+        }
+
+        .gallery-item img {
+            height: 100%;
+            transition: .5s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.08);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: auto 0 0;
+            padding: 30px 20px 20px;
+            background: linear-gradient(
+                transparent,
+                rgba(0,0,0,.9)
+            );
+        }
+
+        .gallery-overlay h3 {
+            font-family: "Cinzel", serif;
+        }
+
+        .gallery-overlay p {
+            color: #bbb;
+            font-size: 12px;
+        }
+
+
+        /* =========================================================
+           QUIZ
+        ========================================================= */
+
+        .quiz-section {
+            background:
+                radial-gradient(
+                    circle at center,
+                    rgba(143,23,40,.22),
+                    transparent 50%
+                ),
+                var(--dark-2);
+        }
+
+        .quiz-box {
+            max-width: 800px;
+            margin: auto;
+            padding: 45px;
+            border: 1px solid var(--border);
+            border-radius: 25px;
+            background: rgba(255,255,255,.035);
+            text-align: center;
+        }
+
+        .quiz-question {
+            font-family: "Cinzel", serif;
+            font-size: 28px;
+            margin-bottom: 25px;
+        }
+
+        .quiz-options {
+            display: grid;
+            gap: 12px;
+        }
+
+        .quiz-option {
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,.1);
+            background: rgba(255,255,255,.03);
+            color: white;
+            transition: .25s;
+        }
+
+        .quiz-option:hover {
+            border-color: var(--gold);
+        }
+
+        .quiz-option.correct {
+            background: rgba(50,150,90,.25);
+            border-color: #58c78a;
+        }
+
+        .quiz-option.wrong {
+            background: rgba(160,30,50,.25);
+            border-color: #d45464;
+        }
+
+        .quiz-result {
+            margin-top: 20px;
+            min-height: 25px;
+            color: var(--light-gold);
+        }
+
+
+        /* =========================================================
+           VOCABULARY
+        ========================================================= */
+
+        .vocabulary {
+            background: var(--dark);
+        }
+
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(4,1fr);
+            gap: 15px;
+        }
+
+        .vocab-card {
+            padding: 25px;
+            text-align: center;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            background: var(--glass);
+            transition: .3s;
+        }
+
+        .vocab-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .hanzi {
+            font-family: "Noto Serif SC", serif;
+            font-size: 35px;
+            color: var(--light-gold);
+        }
+
+        .pinyin {
+            margin-top: 5px;
+            font-weight: 600;
+        }
+
+        .meaning {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+
+        /* =========================================================
+           FACTS
+        ========================================================= */
+
+        .facts-section {
+            background: var(--dark-2);
+        }
+
+        .fact-highlight {
+            max-width: 850px;
+            margin: auto;
+            text-align: center;
+            padding: 65px 35px;
+            border-radius: 25px;
+            border: 1px solid var(--border);
+            background:
+                radial-gradient(
+                    circle,
+                    rgba(217,164,65,.12),
+                    transparent 55%
+                );
+        }
+
+        .fact-highlight .big-number {
+            font-family: "Cinzel", serif;
+            font-size: clamp(60px,10vw,110px);
+            color: var(--light-gold);
+            line-height: 1;
+        }
+
+        .fact-highlight h3 {
+            font-family: "Cinzel", serif;
+            font-size: 28px;
+            margin: 15px 0;
+        }
+
+        .fact-highlight p {
+            color: var(--muted);
+        }
+
+
+        /* =========================================================
+           FOOTER
+        ========================================================= */
+
+        footer {
+            padding: 80px 7% 35px;
+            background: #060608;
+            border-top: 1px solid rgba(255,255,255,.05);
+        }
+
+        .footer-inner {
+            max-width: 1180px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .footer-title {
+            font-family: "Cinzel", serif;
+            font-size: clamp(35px,6vw,65px);
+            margin-bottom: 20px;
+        }
+
+        .footer-title span {
+            color: var(--light-gold);
+        }
+
+        .footer-text {
+            max-width: 650px;
+            margin: auto;
+            color: var(--muted);
+        }
+
+        .copyright {
+            margin-top: 60px;
+            color: #666;
+            font-size: 12px;
+        }
+
+
+        /* =========================================================
+           MODAL
+        ========================================================= */
+
+        .modal {
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+            background: rgba(0,0,0,.78);
+            backdrop-filter: blur(10px);
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-box {
+            position: relative;
+            width: min(720px,100%);
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 45px;
+            border-radius: 25px;
+            border: 1px solid var(--border);
+            background: #111117;
+            box-shadow: var(--shadow);
+            animation: modalIn .3s ease;
+        }
+
+        @keyframes modalIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px) scale(.97);
+            }
+
+            to {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 18px;
+            right: 20px;
+            background: transparent;
+            color: #aaa;
+            font-size: 25px;
+        }
+
+        .modal-icon {
+            font-size: 55px;
+            margin-bottom: 20px;
+        }
+
+        .modal-title {
+            font-family: "Cinzel", serif;
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .modal-text {
+            color: var(--muted);
+        }
+
+
+        /* =========================================================
+           SCROLL REVEAL
+        ========================================================= */
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: .8s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: none;
+        }
+
+
+        /* =========================================================
+           BACK TO TOP
+        ========================================================= */
+
+        .back-top {
+            position: fixed;
+            right: 25px;
+            bottom: 25px;
+            z-index: 900;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--gold);
+            color: #171008;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: .3s;
+        }
+
+        .back-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+
+        /* =========================================================
+           RESPONSIVE
+        ========================================================= */
+
+        @media(max-width: 900px) {
+
+            .nav-links {
+                position: absolute;
+                top: 78px;
+                left: 0;
+                right: 0;
+                display: none;
+                flex-direction: column;
+                padding: 25px;
+                background: rgba(9,9,12,.97);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+
+            .moon {
+                width: 230px;
+                height: 230px;
+                right: -40px;
+            }
+
+            .fact-grid,
+            .card-grid,
+            .gallery-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .vocab-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media(max-width: 650px) {
+
+            section {
+                padding: 80px 5%;
+            }
+
+            .hero {
+                min-height: 100svh;
+            }
+
+            .hero h1 {
+                font-size: 52px;
+            }
+
+            .hero-description {
+                font-size: 15px;
+            }
+
+            .fact-grid,
+            .card-grid,
+            .food-layout,
+            .comparison-grid,
+            .gallery-grid,
+            .vocab-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .quiz-box {
+                padding: 30px 20px;
+            }
+
+            .timeline-item {
+                padding-left: 55px;
+            }
+
+            .timeline::before {
+                left: 15px;
+            }
+
+            .timeline-dot {
+                left: 6px;
+            }
+
+            .modal-box {
+                padding: 35px 25px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+
+<!-- =========================================================
+     NAVBAR
+========================================================= -->
+
+<header class="navbar">
+
+    <a href="#home" class="logo">
+        <span class="logo-lantern">🏮</span>
+        <span>YUANXIAO</span>
+    </a>
+
+    <button class="menu-btn" id="menuBtn">
+        ☰
+    </button>
+
+    <nav>
+        <ul class="nav-links" id="navLinks">
+
+            <li><a href="#home">Home</a></li>
+            <li><a href="#history">History</a></li>
+            <li><a href="#traditions">Traditions</a></li>
+            <li><a href="#food">Food</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#quiz">Quiz</a></li>
+
+        </ul>
+    </nav>
+
+</header>
+
+
+<!-- =========================================================
+     HERO
+========================================================= -->
+
+<section class="hero" id="home">
+
+    <div class="moon"></div>
+
+    <div class="floating-lanterns">
+
+        <div class="floating-lantern lantern-1"></div>
+        <div class="floating-lantern lantern-2"></div>
+        <div class="floating-lantern lantern-3"></div>
+        <div class="floating-lantern lantern-4"></div>
+
+    </div>
+
+    <div class="container">
+
+        <div class="hero-content reveal">
+
+            <div class="eyebrow">
+                Chinese Culture · 元宵节
+            </div>
+
+            <h1>
+                The Night<br>
+                <span>Comes Alive.</span>
+            </h1>
+
+            <p class="hero-description">
+
+                Discover the Lantern Festival — a celebration of light,
+                family, tradition, and the first full moon of the lunar year.
+
+                Follow its journey from ancient China to the vibrant
+                celebrations of today.
+
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="#history" class="btn btn-primary">
+                    Explore History →
+                </a>
+
+                <a href="#traditions" class="btn btn-outline">
+                    Discover Traditions
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     QUICK FACTS
+========================================================= -->
+
+<section class="quick-facts">
+
+    <div class="container">
+
+        <div class="fact-grid">
+
+            <div class="fact-card reveal">
+                <strong>15th</strong>
+                <span>Day of the first lunar month</span>
+            </div>
+
+            <div class="fact-card reveal">
+                <strong>元宵节</strong>
+                <span>Yuánxiāo Jié — Chinese name</span>
+            </div>
+
+            <div class="fact-card reveal">
+                <strong>🌕</strong>
+                <span>The first full moon of the lunar year</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     HISTORY
+========================================================= -->
+
+<section class="history" id="history">
+
+    <div class="container">
+
+        <div class="section-header reveal">
+
+            <div class="section-number">
+                01 · HISTORY
+            </div>
+
+            <h2 class="section-title">
+                A Tradition Written in Light
+            </h2>
+
+            <p class="section-description">
+
+                The Lantern Festival did not appear from one single
+                historical event. Its traditions developed over centuries,
+                shaped by religious practices, imperial customs, folk culture,
+                and local celebrations.
+
+            </p>
+
+        </div>
+
+
+        <div class="timeline">
+
+
+            <!-- HAN -->
+
+            <div class="timeline-item reveal">
+
+                <div class="timeline-dot"></div>
+
+                <div class="timeline-year">
+                    HAN DYNASTY · 206 BC–220 AD
+                </div>
+
+                <div
+                    class="timeline-card"
+                    data-title="The Han Dynasty"
+                    data-icon="🌙"
+                    data-text="
+                    The fifteenth day of the first lunar month was already
+                    an important occasion during the Han period. One historical
+                    tradition connects lantern lighting with Emperor Ming of
+                    the Eastern Han, who is said to have ordered lamps to be
+                    lit in the palace and temples in connection with Buddhist
+                    observances. Over time, lantern lighting became part of a
+                    wider public celebration.
+                    "
+                >
+
+                    <h3>
+                        The Early Foundations
+                    </h3>
+
+                    <p>
+                        The festival's early development can be traced to
+                        traditions associated with the Han Dynasty.
+                    </p>
+
+                    <span class="read-more">
+                        Click to explore →
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- SUI -->
+
+            <div class="timeline-item reveal">
+
+                <div class="timeline-dot"></div>
+
+                <div class="timeline-year">
+                    SUI DYNASTY · 581–618
+                </div>
+
+                <div
+                    class="timeline-card"
+                    data-title="The Sui Dynasty"
+                    data-icon="🏮"
+                    data-text="
+                    By the Sui Dynasty, lantern celebrations had developed
+                    into large public spectacles. Historical accounts describe
+                    elaborate lantern displays that attracted people from
+                    different parts of society.
+                    "
+                >
+
+                    <h3>
+                        Lanterns Enter Public Life
+                    </h3>
+
+                    <p>
+                        Lantern displays grew larger and became increasingly
+                        visible as public celebrations.
+                    </p>
+
+                    <span class="read-more">
+                        Click to explore →
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- TANG -->
+
+            <div class="timeline-item reveal">
+
+                <div class="timeline-dot"></div>
+
+                <div class="timeline-year">
+                    TANG DYNASTY · 618–907
+                </div>
+
+                <div
+                    class="timeline-card"
+                    data-title="The Tang Dynasty"
+                    data-icon="✨"
+                    data-text="
+                    The Tang Dynasty became an important period in the
+                    development of lantern celebrations. Lantern displays
+                    became major public events, and authorities sometimes
+                    relaxed nighttime restrictions so people could enjoy the
+                    festivities. Lantern viewing became closely connected with
+                    entertainment, poetry, music, and social life.
+                    "
+                >
+
+                    <h3>
+                        The Golden Age of Lantern Displays
+                    </h3>
+
+                    <p>
+                        Cities became filled with light, while lantern
+                        celebrations grew into major public events.
+                    </p>
+
+                    <span class="read-more">
+                        Click to explore →
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- SONG -->
+
+            <div class="timeline-item reveal">
+
+                <div class="timeline-dot"></div>
+
+                <div class="timeline-year">
+                    SONG DYNASTY · 960–1279
+                </div>
+
+                <div
+                    class="timeline-card"
+                    data-title="The Song Dynasty"
+                    data-icon="🧩"
+                    data-text="
+                    The Song period saw the festival develop into an even more
+                    sophisticated cultural celebration. Lantern riddles became
+                    an important form of entertainment, while lantern designs
+                    became increasingly artistic. The tradition of eating
+                    yuanxiao or tangyuan also became established during this
+                    period.
+                    "
+                >
+
+                    <h3>
+                        Creativity, Riddles & Food
+                    </h3>
+
+                    <p>
+                        Art, riddles, lantern displays, and traditional food
+                        became increasingly connected with the festival.
+                    </p>
+
+                    <span class="read-more">
+                        Click to explore →
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- MING -->
+
+            <div class="timeline-item reveal">
+
+                <div class="timeline-dot"></div>
+
+                <div class="timeline-year">
+                    MING DYNASTY · 1368–1644
+                </div>
+
+                <div
+                    class="timeline-card"
+                    data-title="The Ming Dynasty"
+                    data-icon="🏯"
+                    data-text="
+                    During the Ming Dynasty, Lantern Festival celebrations
+                    could last as long as ten days. Large lantern markets and
+                    public displays became important features of urban life.
+                    The scale of the celebration shows how deeply lantern
+                    culture had become embedded in Chinese society.
+                    "
+                >
+
+                    <h3>
+                        A Festival at Its Largest Scale
+                    </h3>
+
+                    <p>
+                        In the Ming period, some celebrations lasted for
+                        ten days, making the festival a major public event.
+                    </p>
+
+                    <span class="read-more">
+                        Click to explore →
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- MODERN -->
+
+            <div class="timeline-item reveal">
+
+                <div class="timeline-dot"></div>
+
+                <div class="timeline-year">
+                    TODAY
+                </div>
+
+                <div
+                    class="timeline-card"
+                    data-title="The Modern Lantern Festival"
+                    data-icon="🌃"
+                    data-text="
+                    Modern celebrations combine traditional customs with
+                    contemporary technology. Lanterns may now appear as
+                    enormous installations, illuminated sculptures, and
+                    multimedia displays. Yet familiar traditions such as
+                    lantern viewing, riddles, family gatherings, and
+                    glutinous rice balls continue to connect the festival
+                    with its historical roots.
+                    "
+                >
+
+                    <h3>
+                        Tradition Meets Technology
+                    </h3>
+
+                    <p>
+                        Modern festivals combine centuries-old customs with
+                        LED lighting, large-scale installations, and tourism.
+                    </p>
+
+                    <span class="read-more">
+                        Click to explore →
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     TRADITIONS
+========================================================= -->
+
+<section class="traditions" id="traditions">
+
+    <div class="container">
+
+        <div class="section-header reveal">
+
+            <div class="section-number">
+                02 · TRADITIONS
+            </div>
+
+            <h2 class="section-title">
+                More Than Just Lanterns
+            </h2>
+
+            <p class="section-description">
+
+                The glow of the lanterns is only one part of the celebration.
+                Explore the customs that give the festival its cultural meaning.
+
+            </p>
+
+        </div>
+
+
+        <div class="card-grid">
+
+
+            <div
+                class="culture-card reveal"
+                data-title="Lantern Viewing"
+                data-icon="🏮"
+                data-text="
+                Lantern viewing is one of the central activities of the
+                festival. Lanterns can be hung along streets, displayed in
+                markets, carried by children, or arranged in large public
+                exhibitions. Their designs may depict flowers, animals,
+                mythical figures, landscapes, and stories.
+                "
+            >
+
+                <div class="culture-icon">🏮</div>
+
+                <h3>
+                    Lantern Viewing
+                </h3>
+
+                <p>
+                    Walk beneath hundreds or thousands of illuminated lanterns
+                    in streets, parks, temples, and public spaces.
+                </p>
+
+                <span class="click-hint">
+                    Click to learn more →
+                </span>
+
+            </div>
+
+
+            <div
+                class="culture-card reveal"
+                data-title="Lantern Riddles"
+                data-icon="🧩"
+                data-text="
+                Lantern riddles, known as 猜灯谜 (cāi dēngmí), are riddles
+                attached to or displayed beneath lanterns. They may involve
+                wordplay, Chinese characters, poetry, proverbs, or general
+                knowledge. Solving them turns lantern viewing into an
+                interactive intellectual game.
+                "
+            >
+
+                <div class="culture-icon">🧩</div>
+
+                <h3>
+                    Lantern Riddles
+                </h3>
+
+                <p>
+                    Test your knowledge by solving riddles connected to
+                    lanterns.
+                </p>
+
+                <span class="click-hint">
+                    Click to learn more →
+                </span>
+
+            </div>
+
+
+            <div
+                class="culture-card reveal"
+                data-title="Dragon & Lion Dance"
+                data-icon="🐉"
+                data-text="
+                Dragon and lion dances are traditional Chinese performances
+                that may appear during festival celebrations. They combine
+                movement, music, drums, and colorful costumes to create a
+                lively public spectacle. Their presence is associated with
+                auspiciousness and celebration.
+                "
+            >
+
+                <div class="culture-icon">🐉</div>
+
+                <h3>
+                    Dragon & Lion Dance
+                </h3>
+
+                <p>
+                    Music, movement, colorful costumes, and powerful
+                    performances bring the celebration to life.
+                </p>
+
+                <span class="click-hint">
+                    Click to learn more →
+                </span>
+
+            </div>
+
+
+            <div
+                class="culture-card reveal"
+                data-title="Family Reunion"
+                data-icon="👨‍👩‍👧‍👦"
+                data-text="
+                The Lantern Festival is closely connected with family
+                togetherness. Families may enjoy lantern displays, share
+                traditional foods, and spend the evening together.
+                "
+            >
+
+                <div class="culture-icon">👨‍👩‍👧‍👦</div>
+
+                <h3>
+                    Family Reunion
+                </h3>
+
+                <p>
+                    The festival creates a moment for families and communities
+                    to gather and celebrate together.
+                </p>
+
+                <span class="click-hint">
+                    Click to learn more →
+                </span>
+
+            </div>
+
+
+            <div
+                class="culture-card reveal"
+                data-title="Traditional Performances"
+                data-icon="🥁"
+                data-text="
+                Depending on the region, Lantern Festival celebrations may
+                include dragon dances, lion dances, drumming, stilt walking,
+                folk dances, and other local performances.
+                "
+            >
+
+                <div class="culture-icon">🥁</div>
+
+                <h3>
+                    Performances
+                </h3>
+
+                <p>
+                    Local performances turn the festival into a lively
+                    community celebration.
+                </p>
+
+                <span class="click-hint">
+                    Click to learn more →
+                </span>
+
+            </div>
+
+
+            <div
+                class="culture-card reveal"
+                data-title="Full Moon"
+                data-icon="🌕"
+                data-text="
+                The festival falls on the first full moon of the lunar year.
+                This gives the celebration a strong connection with night,
+                light, and the beginning of a new lunar cycle.
+                "
+            >
+
+                <div class="culture-icon">🌕</div>
+
+                <h3>
+                    The Full Moon
+                </h3>
+
+                <p>
+                    The first full moon of the lunar year forms the natural
+                    backdrop for the festival.
+                </p>
+
+                <span class="click-hint">
+                    Click to learn more →
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     FOOD
+========================================================= -->
+
+<section id="food">
+
+    <div class="container">
+
+        <div class="section-header reveal">
+
+            <div class="section-number">
+                03 · FOOD
+            </div>
+
+            <h2 class="section-title">
+                A Taste of Togetherness
+            </h2>
+
+            <p class="section-description">
+
+                Food is an important part of the festival, especially
+                glutinous rice balls associated with reunion and family.
+
+            </p>
+
+        </div>
+
+
+        <div class="food-layout">
+
+
+            <article class="food-card reveal">
+
+                <div class="food-image">
+                    🍡
+                </div>
+
+                <div class="food-content">
+
+                    <h3>
+                        汤圆 · Tangyuan
+                    </h3>
+
+                    <p>
+
+                        Tangyuan are round glutinous rice balls commonly
+                        filled with sweet ingredients. They are usually
+                        served in warm liquid.
+
+                        Their round shape is commonly associated with
+                        togetherness and family reunion.
+
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <article class="food-card reveal">
+
+                <div class="food-image">
+                    🥣
+                </div>
+
+                <div class="food-content">
+
+                    <h3>
+                        元宵 · Yuanxiao
+                    </h3>
+
+                    <p>
+
+                        Yuanxiao is another traditional food associated with
+                        the festival. Although often grouped together with
+                        tangyuan, the two can differ in preparation methods
+                        and texture.
+
+                    </p>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     BEFORE / NOW
+========================================================= -->
+
+<section class="comparison">
+
+    <div class="container">
+
+        <div class="section-header reveal">
+
+            <div class="section-number">
+                04 · THEN & NOW
+            </div>
+
+            <h2 class="section-title">
+                A Tradition That Keeps Changing
+            </h2>
+
+            <p class="section-description">
+
+                Modernization has transformed the way lanterns are created
+                and displayed, but many cultural traditions remain.
+
+            </p>
+
+        </div>
+
+
+        <div class="comparison-grid">
+
+
+            <div class="comparison-card old reveal">
+
+                <h3>
+                    THEN
+                </h3>
+
+                <ul>
+
+                    <li>Traditional handmade lanterns</li>
+                    <li>Oil or candle-based lighting</li>
+                    <li>Local community celebrations</li>
+                    <li>Traditional performances</li>
+                    <li>Lantern markets and public streets</li>
+
+                </ul>
+
+            </div>
+
+
+            <div class="comparison-card new reveal">
+
+                <h3>
+                    NOW
+                </h3>
+
+                <ul>
+
+                    <li>Large-scale artistic installations</li>
+                    <li>LED and modern lighting technology</li>
+                    <li>Digital and multimedia displays</li>
+                    <li>Cultural tourism events</li>
+                    <li>Interactive festival experiences</li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     GALLERY
+========================================================= -->
+
+<section id="gallery">
+
+    <div class="container">
+
+        <div class="section-header reveal">
+
+            <div class="section-number">
+                05 · GALLERY
+            </div>
+
+            <h2 class="section-title">
+                The Festival in Pictures
+            </h2>
+
+            <p class="section-description">
+
+                Replace the sample images below with your own licensed
+                photographs to create the visual heart of the website.
+
+            </p>
+
+        </div>
+
+
+        <div class="gallery-grid">
+
+
+            <div
+                class="gallery-item reveal"
+                data-image="https://images.unsplash.com/photo-1548919973-5cef591cdbc9?auto=format&fit=crop&w=1400&q=85"
+                data-title="Lanterns at Night"
+                data-description="A sea of glowing lanterns transforms the night into a colorful public celebration."
+            >
+
+                <img
+                    src="https://images.unsplash.com/photo-1548919973-5cef591cdbc9?auto=format&fit=crop&w=1400&q=85"
+                    alt="Lanterns at night"
+                >
+
+                <div class="gallery-overlay">
+
+                    <h3>
+                        Lanterns at Night
+                    </h3>
+
+                    <p>
+                        Click to view
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div
+                class="gallery-item reveal"
+                data-image="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1400&q=85"
+                data-title="The Glow of Tradition"
+                data-description="Lantern displays combine traditional symbolism with artistic design."
+            >
+
+                <img
+                    src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1400&q=85"
+                    alt="Traditional lantern display"
+                >
+
+                <div class="gallery-overlay">
+
+                    <h3>
+                        The Glow of Tradition
+                    </h3>
+
+                    <p>
+                        Click to view
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div
+                class="gallery-item reveal"
+                data-image="https://images.unsplash.com/photo-1538485399081-7c8972d7b9f4?auto=format&fit=crop&w=1400&q=85"
+                data-title="Chinese Nightscape"
+                data-description="Lanterns become part of the wider atmosphere of streets, temples, and public spaces."
+            >
+
+                <img
+                    src="https://images.unsplash.com/photo-1538485399081-7c8972d7b9f4?auto=format&fit=crop&w=1400&q=85"
+                    alt="Chinese nightscape"
+                >
+
+                <div class="gallery-overlay">
+
+                    <h3>
+                        Chinese Nightscape
+                    </h3>
+
+                    <p>
+                        Click to view
+                    </p>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     QUIZ
+========================================================= -->
+
+<section class="quiz-section" id="quiz">
+
+    <div class="container">
+
+        <div class="section-header reveal">
+
+            <div class="section-number">
+                06 · INTERACTIVE
+            </div>
+
+            <h2 class="section-title">
+                How Much Do You Know?
+            </h2>
+
+            <p class="section-description">
+                Test yourself with a few quick questions.
+            </p>
+
+        </div>
+
+
+        <div class="quiz-box reveal">
+
+            <div class="quiz-question" id="quizQuestion">
+                Loading question...
+            </div>
+
+            <div class="quiz-options" id="quizOptions"></div>
+
+            <div class="quiz-result" id="quizResult"></div>
+
+            <button
+                class="btn btn-primary"
+                id="nextQuestion"
+                style="margin-top:20px;"
+            >
+                Next Question →
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     VOCABULARY
+========================================================= -->
+
+<section class="vocabulary">
+
+    <div class="container">
+
+        <div class="section-header reveal">
+
+            <div class="section-number">
+                07 · LANGUAGE
+            </div>
+
+            <h2 class="section-title">
+                Speak the Festival
+            </h2>
+
+            <p class="section-description">
+                Learn a few Chinese words connected with the celebration.
+            </p>
+
+        </div>
+
+
+        <div class="vocab-grid">
+
+
+            <div class="vocab-card reveal">
+                <div class="hanzi">元宵节</div>
+                <div class="pinyin">Yuánxiāo Jié</div>
+                <div class="meaning">Lantern Festival</div>
+            </div>
+
+
+            <div class="vocab-card reveal">
+                <div class="hanzi">灯笼</div>
+                <div class="pinyin">Dēnglóng</div>
+                <div class="meaning">Lantern</div>
+            </div>
+
+
+            <div class="vocab-card reveal">
+                <div class="hanzi">汤圆</div>
+                <div class="pinyin">Tāngyuán</div>
+                <div class="meaning">Tangyuan</div>
+            </div>
+
+
+            <div class="vocab-card reveal">
+                <div class="hanzi">猜灯谜</div>
+                <div class="pinyin">Cāi dēngmí</div>
+                <div class="meaning">Lantern riddles</div>
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     FUN FACT
+========================================================= -->
+
+<section class="facts-section">
+
+    <div class="container">
+
+        <div class="fact-highlight reveal">
+
+            <div class="big-number">
+                2,000+
+            </div>
+
+            <h3>
+                Years of Cultural Development
+            </h3>
+
+            <p>
+
+                The Lantern Festival has a long history, with its traditions
+                developing across different periods of Chinese history.
+                Rather than being created at one exact moment, the festival
+                evolved through centuries of religious, imperial, and folk
+                customs.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     FOOTER
+========================================================= -->
+
+<footer>
+
+    <div class="footer-inner">
+
+        <div class="eyebrow">
+            元宵节 · YUANXIAO FESTIVAL
+        </div>
+
+        <h2 class="footer-title">
+            Beyond the <span>Light.</span>
+        </h2>
+
+        <p class="footer-text">
+
+            The Lantern Festival reminds us that traditions can change
+            without losing their meaning. From ancient lantern fairs to
+            modern light installations, the celebration continues to bring
+            people together beneath the same moon.
+
+        </p>
+
+        <div class="copyright">
+            © 2026 Lantern Festival Project · Educational Website
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- =========================================================
+     MODAL
+========================================================= -->
+
+<div class="modal" id="infoModal">
+
+    <div class="modal-box">
+
+        <button
+            class="modal-close"
+            id="modalClose"
+        >
+            ×
+        </button>
+
+        <div
+            class="modal-icon"
+            id="modalIcon"
+        >
+            🏮
+        </div>
+
+        <h2
+            class="modal-title"
+            id="modalTitle"
+        >
+            Title
+        </h2>
+
+        <p
+            class="modal-text"
+            id="modalText"
+        >
+            Information
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     GALLERY MODAL
+========================================================= -->
+
+<div class="modal" id="galleryModal">
+
+    <div class="modal-box">
+
+        <button
+            class="modal-close"
+            id="galleryClose"
+        >
+            ×
+        </button>
+
+        <img
+            id="galleryModalImage"
+            src=""
+            alt=""
+            style="
+                border-radius:15px;
+                max-height:60vh;
+                margin-bottom:25px;
+            "
+        >
+
+        <h2
+            class="modal-title"
+            id="galleryModalTitle"
+        >
+            Gallery
+        </h2>
+
+        <p
+            class="modal-text"
+            id="galleryModalDescription"
+        >
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     BACK TO TOP
+========================================================= -->
+
+<button
+    class="back-top"
+    id="backTop"
+>
+    ↑
+</button>
+
+
+<script>
+
+    /* =========================================================
+       MOBILE NAVIGATION
+    ========================================================= */
+
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+
+    menuBtn.addEventListener("click", () => {
+        navLinks.classList.toggle("active");
+    });
+
+    document.querySelectorAll(".nav-links a").forEach(link => {
+
+        link.addEventListener("click", () => {
+            navLinks.classList.remove("active");
+        });
+
+    });
+
+
+    /* =========================================================
+       INFORMATION MODAL
+    ========================================================= */
+
+    const infoModal = document.getElementById("infoModal");
+    const modalClose = document.getElementById("modalClose");
+
+    const modalIcon = document.getElementById("modalIcon");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalText = document.getElementById("modalText");
+
+
+    function openInfoModal(element) {
+
+        modalIcon.textContent =
+            element.dataset.icon || "🏮";
+
+        modalTitle.textContent =
+            element.dataset.title || "Lantern Festival";
+
+        modalText.textContent =
+            element.dataset.text || "";
+
+        infoModal.classList.add("active");
+
+        document.body.classList.add("modal-open");
+
+    }
+
+
+    document.querySelectorAll(
+        ".timeline-card, .culture-card"
+    ).forEach(card => {
+
+        card.addEventListener("click", () => {
+            openInfoModal(card);
+        });
+
+    });
+
+
+    modalClose.addEventListener("click", closeInfoModal);
+
+
+    function closeInfoModal() {
+
+        infoModal.classList.remove("active");
+
+        document.body.classList.remove("modal-open");
+
+    }
+
+
+    infoModal.addEventListener("click", e => {
+
+        if (e.target === infoModal) {
+            closeInfoModal();
+        }
+
+    });
+
+
+    /* =========================================================
+       GALLERY MODAL
+    ========================================================= */
+
+    const galleryModal =
+        document.getElementById("galleryModal");
+
+    const galleryClose =
+        document.getElementById("galleryClose");
+
+    const galleryModalImage =
+        document.getElementById("galleryModalImage");
+
+    const galleryModalTitle =
+        document.getElementById("galleryModalTitle");
+
+    const galleryModalDescription =
+        document.getElementById("galleryModalDescription");
+
+
+    document.querySelectorAll(".gallery-item").forEach(item => {
+
+        item.addEventListener("click", () => {
+
+            galleryModalImage.src =
+                item.dataset.image;
+
+            galleryModalImage.alt =
+                item.dataset.title;
+
+            galleryModalTitle.textContent =
+                item.dataset.title;
+
+            galleryModalDescription.textContent =
+                item.dataset.description;
+
+            galleryModal.classList.add("active");
+
+            document.body.classList.add("modal-open");
+
+        });
+
+    });
+
+
+    galleryClose.addEventListener("click", () => {
+
+        galleryModal.classList.remove("active");
+
+        document.body.classList.remove("modal-open");
+
+    });
+
+
+    galleryModal.addEventListener("click", e => {
+
+        if (e.target === galleryModal) {
+
+            galleryModal.classList.remove("active");
+
+            document.body.classList.remove("modal-open");
+
+        }
+
+    });
+
+
+    /* =========================================================
+       ESCAPE KEY
+    ========================================================= */
+
+    document.addEventListener("keydown", e => {
+
+        if (e.key === "Escape") {
+
+            closeInfoModal();
+
+            galleryModal.classList.remove("active");
+
+            document.body.classList.remove("modal-open");
+
+        }
+
+    });
+
+
+    /* =========================================================
+       SCROLL REVEAL
+    ========================================================= */
+
+    const observer =
+        new IntersectionObserver(
+            entries => {
+
+                entries.forEach(entry => {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add("visible");
+
+                        observer.unobserve(entry.target);
+
+                    }
+
+                });
+
+            },
+            {
+                threshold: .12
+            }
+        );
+
+
+    document
+        .querySelectorAll(".reveal")
+        .forEach(element => {
+
+            observer.observe(element);
+
+        });
+
+
+    /* =========================================================
+       BACK TO TOP
+    ========================================================= */
+
+    const backTop =
+        document.getElementById("backTop");
+
+
+    window.addEventListener("scroll", () => {
+
+        if (window.scrollY > 500) {
+
+            backTop.classList.add("show");
+
+        } else {
+
+            backTop.classList.remove("show");
+
+        }
+
+    });
+
+
+    backTop.addEventListener("click", () => {
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    });
+
+
+    /* =========================================================
+       QUIZ
+    ========================================================= */
+
+    const questions = [
+
+        {
+            question:
+                "When is the Lantern Festival celebrated?",
+
+            options: [
+                "The first day of the lunar year",
+                "The 15th day of the first lunar month",
+                "The last day of the lunar year",
+                "The seventh day of the lunar month"
+            ],
+
+            answer: 1
+        },
+
+        {
+            question:
+                "What is the Chinese name for the Lantern Festival?",
+
+            options: [
+                "Chūnjié",
+                "Zhōngqiū Jié",
+                "Yuánxiāo Jié",
+                "Qīxī"
+            ],
+
+            answer: 2
+        },
+
+        {
+            question:
+                "Which activity involves solving riddles attached to lanterns?",
+
+            options: [
+                "Cāi dēngmí",
+                "Tangyuan",
+                "Dragon dance",
+                "Lantern painting"
+            ],
+
+            answer: 0
+        },
+
+        {
+            question:
+                "Which food is strongly associated with the Lantern Festival?",
+
+            options: [
+                "Mooncakes",
+                "Tangyuan",
+                "Zongzi",
+                "Spring rolls"
+            ],
+
+            answer: 1
+        }
+
+    ];
+
+
+    let currentQuestion = 0;
+
+
+    const quizQuestion =
+        document.getElementById("quizQuestion");
+
+    const quizOptions =
+        document.getElementById("quizOptions");
+
+    const quizResult =
+        document.getElementById("quizResult");
+
+    const nextQuestion =
+        document.getElementById("nextQuestion");
+
+
+    function loadQuestion() {
+
+        const question =
+            questions[currentQuestion];
+
+        quizQuestion.textContent =
+            question.question;
+
+        quizOptions.innerHTML = "";
+
+        quizResult.textContent = "";
+
+
+        question.options.forEach(
+            (option, index) => {
+
+                const button =
+                    document.createElement("button");
+
+                button.className =
+                    "quiz-option";
+
+                button.textContent =
+                    option;
+
+
+                button.addEventListener(
+                    "click",
+                    () => {
+
+                        checkAnswer(
+                            button,
+                            index
+                        );
+
+                    }
+                );
+
+
+                quizOptions.appendChild(button);
+
+            }
+        );
+
+    }
+
+
+    function checkAnswer(button, index) {
+
+        const question =
+            questions[currentQuestion];
+
+        document
+            .querySelectorAll(".quiz-option")
+            .forEach(btn => {
+
+                btn.disabled = true;
+
+            });
+
+
+        if (index === question.answer) {
+
+            button.classList.add("correct");
+
+            quizResult.textContent =
+                "Correct! You know your Lantern Festival history.";
+
+        } else {
+
+            button.classList.add("wrong");
+
+            quizResult.textContent =
+                "Not quite. Try the next question!";
+
+            document
+                .querySelectorAll(".quiz-option")
+                [question.answer]
+                .classList.add("correct");
+
+        }
+
+    }
+
+
+    nextQuestion.addEventListener("click", () => {
+
+        currentQuestion++;
+
+        if (currentQuestion >= questions.length) {
+
+            currentQuestion = 0;
+
+        }
+
+        loadQuestion();
+
+    });
+
+
+    loadQuestion();
+
+</script>
+
+</body>
+</html>
